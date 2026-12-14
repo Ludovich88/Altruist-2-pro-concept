@@ -1,0 +1,13 @@
+{"type":"DOCHEAD","ticket":52462}||{"docType":"SCH","client":"f1e59e6bb010550b","uuid":"59f36e5a9a5edfa0","updateTime":1794832512680,"version":"1794832512680","editVersion":"3.2.206","user":{"uuid":"59f36e5a9a5edfa0"}}|
+{"type":"META","ticket":407,"id":"META"}||{"title":"Schematic core board","source":"","board":"22ed100e9c0a54b9","zIndex":null}|
+{"type":"RULE","ticket":8015,"id":"[\"RULE\",\"TRACK\",\"copperThickness1oz\"]"}||{"ruleState":"DEFAULT","ruleContext":{"unit":"mm","track":{"isOpen":true,"content":[{"layerId":1,"stroDef":0.254,"stroMax":2.54,"stroMin":0.127}]}}}|
+{"type":"RULE","ticket":8016,"id":"[\"RULE\",\"TRACK\",\"copperThickness2oz\"]"}||{"ruleState":"NORMAL","ruleContext":{"unit":"mm","track":{"isOpen":true,"content":[{"layerId":1,"stroDef":0.254,"stroMax":2.54,"stroMin":0.203}]}}}|
+{"type":"RULE_SELECTOR","ticket":52201,"id":"[\"RULE_SELECTOR\",[\"netClass\",\"PHY_P0_T\"]]"}||{"ruleOrder":4,"ruleKeyValue":{"TRACK":"default"},"copperValue":{},"innerPlaneValue":{}}|
+{"type":"NET_CLASS","ticket":52202,"id":"[\"NET_CLASS\",\"PHY_P0_T\"]"}||{"nets":["MX1-","MX1+","MX2-","MX2+","MX3-","MX3+","MX4-","MX4+"]}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52455,"id":"[\"DIFFERENTIAL_PAIR\",\"USB1P1_D\"]"}||{"positiveNet":"USB1P1_DP","negativeNet":"USB1P1_DN"}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52456,"id":"[\"DIFFERENTIAL_PAIR\",\"X32K_\"]"}||{"positiveNet":"X32K_P","negativeNet":"X32K_N"}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52457,"id":"[\"DIFFERENTIAL_PAIR\",\"PHY_P0_D3\"]"}||{"positiveNet":"PHY_P0_D3P","negativeNet":"PHY_P0_D3N"}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52458,"id":"[\"DIFFERENTIAL_PAIR\",\"PHY_P0_D2\"]"}||{"positiveNet":"PHY_P0_D2P","negativeNet":"PHY_P0_D2N"}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52459,"id":"[\"DIFFERENTIAL_PAIR\",\"PHY_P0_D1\"]"}||{"positiveNet":"PHY_P0_D1P","negativeNet":"PHY_P0_D1N"}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52460,"id":"[\"DIFFERENTIAL_PAIR\",\"PHY_P0_D0\"]"}||{"positiveNet":"PHY_P0_D0P","negativeNet":"PHY_P0_D0N"}|
+{"type":"DIFFERENTIAL_PAIR","ticket":52461,"id":"[\"DIFFERENTIAL_PAIR\",\"USB1_D\"]"}||{"positiveNet":"USB1_DP","negativeNet":"USB1_DN"}

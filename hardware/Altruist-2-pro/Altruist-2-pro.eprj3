@@ -1,0 +1,219 @@
+{
+  "name": "Altruist-2-pro",
+  "owner_uuid": "c65d6f2c2bcd48aa9e98078589ec62ff",
+  "creator_uuid": "c65d6f2c2bcd48aa9e98078589ec62ff",
+  "created_at": "2026-10-20 17:48:23",
+  "updated_at": "2026-10-20 17:48:23",
+  "modifier_uuid": "c65d6f2c2bcd48aa9e98078589ec62ff",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "a90008567d622545",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "a90008567d622545",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true
+        }
+      }
+    }
+  },
+  "profile": {
+    "boards": {
+      "22ed100e9c0a54b9": {
+        "uuid": "22ed100e9c0a54b9",
+        "title": "Core_board",
+        "zIndex": 1
+      },
+      "e09828f34a7350b3": {
+        "uuid": "e09828f34a7350b3",
+        "title": "Heater",
+        "zIndex": 2
+      },
+      "f928ffc5ef9c7bc7": {
+        "uuid": "f928ffc5ef9c7bc7",
+        "title": "Heater_12V_5W",
+        "zIndex": 3
+      }
+    },
+    "schematics": {
+      "59f36e5a9a5edfa0": {
+        "uuid": "59f36e5a9a5edfa0",
+        "name": "Schematic core board",
+        "board": "22ed100e9c0a54b9",
+        "source": "",
+        "version": "1797258523223",
+        "updateTime": 1797258523223
+      },
+      "16f1219550bc86f9": {
+        "uuid": "16f1219550bc86f9",
+        "name": "Schematic1",
+        "board": "e09828f34a7350b3",
+        "source": "",
+        "version": "1793966698279",
+        "updateTime": 1793966698279
+      },
+      "f36e97cef8d9016a": {
+        "uuid": "f36e97cef8d9016a",
+        "name": "Schematic2",
+        "board": "f928ffc5ef9c7bc7",
+        "source": "",
+        "version": "1796193915207",
+        "updateTime": 1796193915207
+      }
+    },
+    "sheets": {
+      "5aeeb0ab02bd5f7c": {
+        "uuid": "5aeeb0ab02bd5f7c",
+        "title": "Connectors",
+        "schematic_uuid": "59f36e5a9a5edfa0",
+        "zIndex": 3,
+        "source": "",
+        "version": "1794820493038",
+        "updateTime": 1794820493038
+      },
+      "eca35defff7dfe57": {
+        "uuid": "eca35defff7dfe57",
+        "title": "Core",
+        "schematic_uuid": "59f36e5a9a5edfa0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797258523223",
+        "updateTime": 1797258523223
+      },
+      "3f5b7c004c59da71": {
+        "uuid": "3f5b7c004c59da71",
+        "title": "Ethernet",
+        "schematic_uuid": "59f36e5a9a5edfa0",
+        "zIndex": 5,
+        "source": "",
+        "version": "1792483865621",
+        "updateTime": 1792483865621
+      },
+      "c8b36fd48adc68fc": {
+        "uuid": "c8b36fd48adc68fc",
+        "title": "POE",
+        "schematic_uuid": "59f36e5a9a5edfa0",
+        "zIndex": 4,
+        "source": "",
+        "version": "1792483847463",
+        "updateTime": 1792483847463
+      },
+      "08bc348e18036788": {
+        "uuid": "08bc348e18036788",
+        "title": "Power",
+        "schematic_uuid": "59f36e5a9a5edfa0",
+        "zIndex": 2,
+        "source": "",
+        "version": "1794572322627",
+        "updateTime": 1794572322627
+      },
+      "c173b1cf29880e62": {
+        "uuid": "c173b1cf29880e62",
+        "title": "RF LoRa",
+        "schematic_uuid": "59f36e5a9a5edfa0",
+        "zIndex": 6,
+        "source": "",
+        "version": "1796893036696",
+        "updateTime": 1796893036696
+      },
+      "9d0c253c5065e08a": {
+        "uuid": "9d0c253c5065e08a",
+        "title": "P1",
+        "schematic_uuid": "16f1219550bc86f9",
+        "zIndex": 1,
+        "source": "",
+        "version": "1793966698279",
+        "updateTime": 1793966698279
+      },
+      "b3bb58243dc81220": {
+        "uuid": "b3bb58243dc81220",
+        "title": "P1",
+        "schematic_uuid": "f36e97cef8d9016a",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796193865557",
+        "updateTime": 1796193865557
+      }
+    },
+    "pcbs": {
+      "60a7ce8d0c54f824": {
+        "uuid": "60a7ce8d0c54f824",
+        "title": "PCB1",
+        "board": "22ed100e9c0a54b9",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797245389270",
+        "updateTime": 1797245389270
+      },
+      "0d0a3b2644bd8113": {
+        "uuid": "0d0a3b2644bd8113",
+        "title": "PCB2",
+        "board": "e09828f34a7350b3",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796721982900",
+        "updateTime": 1796721982900
+      },
+      "7f4aff17de91570c": {
+        "uuid": "7f4aff17de91570c",
+        "title": "PCB3",
+        "board": "f928ffc5ef9c7bc7",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796213619947",
+        "updateTime": 1796213619947
+      }
+    },
+    "panels": {
+      "17d1f8b98bb5a6b2": {
+        "uuid": "17d1f8b98bb5a6b2",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "c65d6f2c2bcd48aa9e98078589ec62ff"
+    },
+    "simSchematics": {
+      "64de22a866c85cb0": {
+        "uuid": "64de22a866c85cb0",
+        "title": "Simulation1",
+        "source": "",
+        "version": "1796111154501",
+        "updateTime": 1796111154501
+      }
+    },
+    "simulations": {
+      "5e4d3a89c292fc9a": {
+        "uuid": "5e4d3a89c292fc9a",
+        "title": "Simulide1",
+        "simSchematic": "64de22a866c85cb0",
+        "docType": 9,
+        "zIndex": 1,
+        "source": "",
+        "version": "1796111154501"
+      }
+    }
+  }
+}
