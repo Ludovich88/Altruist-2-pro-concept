@@ -4,3 +4,10 @@
 # Служебные файлы ОС
 .DS_Store
 Thumbs.db
+
+# EasyEDA Pro локальные служебные файлы (backup/автосейв и т.п.)
+*.asvg
+*.asv
+*.bak
+*.epcb2-bak
+*~
