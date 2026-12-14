@@ -32,7 +32,7 @@ PM-сенсоры двух разных производителей — рас�
 | `03-gas-sensors/` | Газовые сенсоры | CO, NO₂, O₃, SO₂ + обвязки AFE |
 | `04-power/` | Питание | PoE PD, DC-DC, бюджет мощности |
 | `05-ethernet/` | Ethernet | YT8531DC-CA (RGMII) + G24102CE-Z + HC-WK88-H16-DB (ADR-005) |
-| `06-wireless/` | Радио | LoRa-модуль под Meshtastic |
+| `06-wireless/` | Радио | Heltec LoRa32 V4, S31 ↔ Heltec по UART (ADR-006) |
 | `07-env-sensors/` | Сенсоры среды | T/RH для компенсации калибровки |
 | `09-firmware/` | Прошивка и алгоритмы | слияние данных, калибровка, OTA |
 | `10-bom/` | Сводный BOM | цены по узлам, контроль < €220 |
