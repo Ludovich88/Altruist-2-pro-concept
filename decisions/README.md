@@ -8,6 +8,7 @@
 | [ADR-002](ADR-002-sensor-air-path-rev-a.md) | 2026-10-09 | Аспирационная архитектура: картридж газов ↔ brain board (I²C 8 pin) + PTC-подогрев входа PM (~65 °C) + SHT40 upstream | принято |
 | [ADR-003](ADR-003-mcu-esp32-s31.md) | 2026-12-14 | Ядро системы: ESP32-S31-WROOM-3 + PHY YT8531DC-CA (RGMII) + трансформатор G24102CE-Z | принято |
 | [ADR-004](ADR-004-pm-pair-sds011-sps30.md) | 2026-12-14 | PM-пара двойной верификации: SDS011 (канал A) + SPS30 (канал B) | принято |
+| [ADR-005](ADR-005-ethernet-rj45-stack.md) | 2026-12-14 | Гигабитный Ethernet-порт: PHY YT8531DC-CA + магнетика G24102CE-Z + RJ45 HC-WK88-H16-DB | принято |
 
 ## Шаблон ADR
 
