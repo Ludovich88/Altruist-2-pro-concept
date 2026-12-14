@@ -27,10 +27,12 @@
 - `esp32-s31_datasheet_en.*` — SoC ESP32-S31
 - `esp32-s31-wroom-3_datasheet_en.*` — модуль (используется в проекте)
 - YT8531DC-CA: https://en.motor-comm.com/download (Data Sheet / SCH Reference Design)
-- Остальное (P4, C5, C6, WT01P4C5-S1) — отклонённые варианты, даташиты удалены.
+
 
 ## Смежные узлы
 
 - 05-ethernet — RGMII-разводка PHY ↔ GMAC, PoE-фронтенд;
-- 06-wireless — LoRa/Meshtastic-порт (зависимость: Meshtastic #10981, не блокер);
+- 06-wireless — LoRa/Meshtastic-нода на отдельной плате Heltec LoRa32 V4
+  (ESP32-S3R2 + SX1262, официально поддерживается Meshtastic); S31 ↔ Heltec —
+  по UART, Meshtastic #10981 на S31 больше не зависимость;
 - 04-power — PoE Class 0 (до 12.95 Вт).
