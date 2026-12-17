@@ -30,7 +30,7 @@
 
 ## Ссылки
 
-- SDS011 datasheet (локальный): [datasheets/SDS011_datasheet_V1.3.pdf](datasheets/SDS011_datasheet_V1.3.pdf)
+- SDS011 datasheet (локальная копия, не в git): `datasheets/SDS011_datasheet_V1.3.pdf`
 - SPS30 datasheet (Sensirion): https://sensirion.com/products/catalog/SPS30/
 - SPS30 MCERTS-сертификат: https://sensirion.com/media/documents/CA1FDE3B/69E22684/SE_Bro_Particulate_Matter-SEN-web_250923.pdf
 - Полевые данные SDS011 (VAQUUMS): https://vaquums.eu/sensor-db/sensors/nova-fitness-sds011

@@ -27,10 +27,10 @@
    ≤±1 % (datasheet).
 4. Питание: SHT4x и BME680 — 1.7–3.6 В от 3V3, отдельный LDO не нужен.
 
-## Даташиты (локально, datasheets/)
+## Даташиты (локально, datasheets/ — не в git)
 
-- [Sensirion_SHT4x_Datasheet_V7.3.pdf](datasheets/Sensirion_SHT4x_Datasheet_V7.3.pdf)
-- [Bosch_BMP390_DS002-07.pdf](datasheets/Bosch_BMP390_DS002-07.pdf) — BMP390 больше
+- `Sensirion_SHT4x_Datasheet_V7.3.pdf` (локально, не в git)
+- `Bosch_BMP390_DS002-07.pdf` (локально, не в git) — BMP390 больше
   не кандидат (давление закрыто BME680), файл оставлен для истории.
 - BME680: https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf
 - SHT40 (оригинал): https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf

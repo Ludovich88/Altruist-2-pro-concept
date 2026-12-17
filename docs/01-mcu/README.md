@@ -21,7 +21,7 @@
 | PHY | YT8531DC-CA | Motorcomm, QFN-40 5×5, RGMII, LDO 1.1V встроен; JLCPCB C47544379 |
 | Магнетика | G24102CE-Z | гигабитный трансформатор → RJ45 |
 
-## Даташиты (datasheets/)
+## Даташиты (локальные копии в datasheets/, не в git)
 
 - `esp32-s31_datasheet_en.*` — SoC ESP32-S31
 - `esp32-s31-wroom-3_datasheet_en.*` — модуль (используется в проекте)
