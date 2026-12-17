@@ -11,6 +11,7 @@
 | [ADR-005](ADR-005-ethernet-rj45-stack.md) | 2026-12-14 | Гигабитный Ethernet-порт: PHY YT8531DC-CA + магнетика G24102CE-Z + RJ45 HC-WK88-H16-DB | принято |
 | [ADR-006](ADR-006-meshtastic-heltec-lora32-v4.md) | 2026-12-14 | Mesh-связь: Heltec LoRa32 V4 (Meshtastic), S31 ↔ Heltec по UART | принято |
 | [ADR-007](ADR-007-env-sensors.md) | 2026-12-14 | Сенсоры среды: 2× SHT40 (вход/внутри) + BME680 (давление/VOC), I²C | принято |
+| [ADR-008](ADR-008-poe-pd-module-winchen.md) | 2026-12-16 | PoE-фронтенд: готовый модуль Winchen WC-PD26C120A (12 В/24 Вт, 802.3at C4), LCSC/JLCPCB C7543792 | принято |
 
 ## Шаблон ADR
 
