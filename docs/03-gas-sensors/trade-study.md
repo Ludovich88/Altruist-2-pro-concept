@@ -1,7 +1,7 @@
 # 03 — Газовые сенсоры (CO / NO₂ / O₃ / SO₂)
 
 > Обновлено 2026-10-06 после разбора семейства MiCS + решения по SO₂ (см. ADR-001).
-> Все ссылки на PDF — локальные копии в `datasheets/` (+ исходные URL).
+> Даташиты: в таблице «Документация» — ссылки-источники (URL); локальные копии PDF лежат в `datasheets/` и в git не коммитятся (репо публичный).
 > Цены — розница/мелкий опт, дата проверки 2026-10-06, не официальные quotes.
 
 ## Постановка вопроса
@@ -129,32 +129,87 @@ AQI США / EEA AQI / Indian AQI и является маркером пром�
 3. H₂S (×3.88) — некомпенсируем (нет своего канала); ограничение сценария «порт/промзона» фиксируем в документации продукта.
 4. Порядок применения: сначала NO₂ → O₃ → SO₂ (каскад).
 
+## SO₂-канал: исследование Alphasense SO2-B4 (предварительно, 2026-12-17)
+
+> **Статус: предварительные результаты, решение не закрыто.** ADR-001 (слот SPEC SO₂-HS 110-641
+> и канал LMP91000 в ревизии A) остаётся в силе; раздел фиксирует только текущее состояние
+> исследования и **не является** принятым решением.
+
+**Изученные документы:** даташит SO2-B4 (v1.1, FEB24), даташит ISB (v1.0, ISB/SEP22),
+User Manual ISB 085-2217 issue 7 (там же усиление, нулевые сдвиги, распиновка), даташит
+TI ADS122C04 (SBAS751B) — локальные копии в `datasheets/` (в git не коммитятся, см.
+«Документация»).
+
+**Предварительно зафиксированная связка канала SO₂:**
+
+`Alphasense SO2-B4` → `ISB 810-0016-00` (плата потенциостата + буферы WE/Aux, парный
+артикул для CO-B4/H2S-B4/SO2-B4, 0 bias) → `ADS122C04` (24-бит ΔΣ, I²C) → I²C-шина
+картриджа (8 pin) → `ESP32-S31`.
+
+**Факты из документов:**
+
+- SO2-B4: чувствительность 275–520 нА/ppm (2 ppm SO₂), нулевой ток ±100 нА, шум 5 ppb
+  (с ISB), диапазон 0–100 ppm, t90 < 60 с.
+- ISB 810-0016-00: питание 3.5–6.4 В, <1.5 мА; выходы OP1 (рабочий электрод) и OP2
+  (вспомогательный); электронный сдвиг 200–300 мВ на канал, усиление 0.8 мВ/нА (±1.2 %),
+  Vout ≤ Vin − 0.5 В; типично для SO₂: нули 355/345 мВ, крутизна 280 мВ/ppm, шум 5 ppb.
+- Следствие: ISB клиппирует выход на ~10–15 ppm (при 5 В) — тракт получается ppb/единицы
+  ppm, а не 0–100 ppm датчика.
+- ADS122C04: диф. вход (OP1 − OP2 одним преобразованием), 24 бита, внутр. ИОН 2.048 В
+  (FSR ±2.048 В при gain = 1), 20 SPS с подавлением 50/60 Гц, DVDD отдельный (аналог 5 В +
+  I²C 3.3 В без шифтера), 16 адресов I²C (0x40–0x4F; 0x40 свободен — 0x44/0x45 заняты SHT40,
+  0x76/0x77 — BME680), при PGA bypass входной диапазон −0.1…AVDD+0.1 В.
+- Питание: ISB требует ≥3.5 В → на картридже нужен рельс 5 В (есть ли он в 8-pin разъёме —
+  открытый вопрос) и отдельный малошумный LDO; ток цепочки (ISB + АЦП) ~1.85 мА.
+- Внутренний ИОН 2.048 В даёт FSR ≈ 5–9 ppm (зависит от сенсора: 220–416 мВ/ppm); для всего
+  диапазона ISB нужен VREF = AVDD или внешний ИОН.
+
+**Открытые вопросы по каналу:**
+
+1. Диапазон/ИОН: ppb-мониторинг (внутр. 2.048 В) или весь диапазон ISB (~14 ppm, VREF = AVDD
+   или внешний ИОН).
+2. Питание ISB в картридже: есть ли 5 В в 8-pin разъёме (иначе boost или добавлять пин).
+3. Место в ревизии: замена/дополнение слота SPEC 110-641 (пересмотр ADR-001) — решение не принято.
+
+---
+
 ## Открытые вопросы
 
 1. **Quote Amphenol SGX** на MiCS-4514 (100/1k/10k шт) — сроки и оптовая цена. Single-point-of-supply остаётся главным риском узла.
 2. **SGP41: в базовую комплектацию или план Б?** (+$6–8.5; даёт дрейф-репер и VOC/NOx-индексы, но не ppb).
 3. Точная цена **SO₂-HS 110-641** у Interlink (прайс от $20; подтвердить).
 4. Технология сборки с «ручной пайкой» SPEC (THT-подобный процесс или селективная пайка) — согласовать с подрядчиком (влияет на 08-bom).
+5. **SO₂: Alphasense SO2-B4 + ISB 810-0016-00 + ADS122C04** — зафиксировано предварительно (2026-12-17); выбор не закрыт, см. раздел «SO₂-канал: исследование Alphasense».
 
 ## Документация (локальные копии + источники)
 
-Локально: `datasheets/` (та же папка, ссылки относительные — открываются из Obsidian и GitHub).
+Локальные копии: `datasheets/` (в git не коммитятся — в `.gitignore`, репо публичный).
 
 | Документ | Локальный файл | Источник |
 |---|---|---|
-| MiCS-4514 datasheet rev 17 | [datasheets/MiCS-4514_datasheet_rev17.pdf](datasheets/MiCS-4514_datasheet_rev17.pdf) | https://www.sgxsensortech.com/content/uploads/2014/08/0278_Datasheet-MiCS-4514-rev-16.pdf (rev17 локально; продуктовая страница: https://www.sgxsensortech.com/sensor/mics-4514) |
-| MiCS-6814 datasheet rev 8 | [datasheets/MiCS-6814_datasheet_rev8.pdf](datasheets/MiCS-6814_datasheet_rev8.pdf) | https://www.sgxsensortech.com/content/uploads/2014/08/0279_Datasheet-MiCS-6814-rev-8.pdf |
-| MiCS-2614 datasheet rev 6 | [datasheets/MiCS-2614_datasheet_rev6.pdf](datasheets/MiCS-2614_datasheet_rev6.pdf) | https://www.sgxsensortech.com/content/uploads/2014/08/0280_Datasheet-MiCS-2614-rev-6.pdf |
-| SGP41 datasheet | [datasheets/SGP41_datasheet_sensirion.pdf](datasheets/SGP41_datasheet_sensirion.pdf) | https://sensirion.com/resource/datasheet/sgp41 |
-| BME688 datasheet | [datasheets/BME688_datasheet_bosch.pdf](datasheets/BME688_datasheet_bosch.pdf) | https://www.bosch-sensortec.com/en/products/environmental-sensors/gas-sensors/bme688/ |
-| SPEC O₃ 110-406 | [datasheets/SPEC-O3_110-406_datasheet.pdf](datasheets/SPEC-O3_110-406_datasheet.pdf) | https://www.interlinkelectronics.com/products/o3-ozone |
-| SPEC O₃ family brief | [datasheets/SPEC-O3_family_brief.pdf](datasheets/SPEC-O3_family_brief.pdf) | https://www.interlinkelectronics.com/downloads/subsidiary-docs/spec-sensors/O3_Sensor_Family_v060923_2.pdf |
-| SPEC SO₂-HS 110-64x | [datasheets/SPEC-SO2-HS_110-64x_datasheet.pdf](datasheets/SPEC-SO2-HS_110-64x_datasheet.pdf) | https://www.interlinkelectronics.com/downloads/subsidiary-docs/spec-sensors/110-640-641-642-SO2-HS-Family.pdf |
-| SPEC SO₂ 110-602 | [datasheets/SPEC-SO2_110-602_datasheet.pdf](datasheets/SPEC-SO2_110-602_datasheet.pdf) | https://resources.ampheo.com/static/datasheets/spec-sensors/110-602.pdf |
-| Alphasense NO2-B43F | [datasheets/Alphasense_NO2-B43F_datasheet.pdf](datasheets/Alphasense_NO2-B43F_datasheet.pdf) | https://www.alphasense.com/products/view-by-target-gas/no2-b43f |
-| Alphasense OX-B431 | [datasheets/Alphasense_OX-B431_datasheet.pdf](datasheets/Alphasense_OX-B431_datasheet.pdf) | https://www.alphasense.com/products/view-by-target-gas/ox-b431 |
-| Alphasense CO-B4 | [datasheets/Alphasense_CO-B4_datasheet.pdf](datasheets/Alphasense_CO-B4_datasheet.pdf) | https://www.alphasense.com/products/view-by-target-gas/co-b4 |
-| LMP91000 (TI AFE) | [datasheets/LMP91000_datasheet_ti.pdf](datasheets/LMP91000_datasheet_ti.pdf) | https://www.ti.com/product/LMP91000 |
+| MiCS-4514 datasheet rev 17 | локально, не в git (`.gitignore`) | https://www.sgxsensortech.com/content/uploads/2014/08/0278_Datasheet-MiCS-4514-rev-16.pdf (rev17 локально; продуктовая страница: https://www.sgxsensortech.com/sensor/mics-4514) |
+| MiCS-6814 datasheet rev 8 | локально, не в git (`.gitignore`) | https://www.sgxsensortech.com/content/uploads/2014/08/0279_Datasheet-MiCS-6814-rev-8.pdf |
+| MiCS-2614 datasheet rev 6 | локально, не в git (`.gitignore`) | https://www.sgxsensortech.com/content/uploads/2014/08/0280_Datasheet-MiCS-2614-rev-6.pdf |
+| SGP41 datasheet | локально, не в git (`.gitignore`) | https://sensirion.com/resource/datasheet/sgp41 |
+| BME688 datasheet | локально, не в git (`.gitignore`) | https://www.bosch-sensortec.com/en/products/environmental-sensors/gas-sensors/bme688/ |
+| SPEC O₃ 110-406 | локально, не в git (`.gitignore`) | https://www.interlinkelectronics.com/products/o3-ozone |
+| SPEC O₃ family brief | локально, не в git (`.gitignore`) | https://www.interlinkelectronics.com/downloads/subsidiary-docs/spec-sensors/O3_Sensor_Family_v060923_2.pdf |
+| SPEC SO₂-HS 110-64x | локально, не в git (`.gitignore`) | https://www.interlinkelectronics.com/downloads/subsidiary-docs/spec-sensors/110-640-641-642-SO2-HS-Family.pdf |
+| SPEC SO₂ 110-602 | локально, не в git (`.gitignore`) | https://resources.ampheo.com/static/datasheets/spec-sensors/110-602.pdf |
+| Alphasense NO2-B43F | локально, не в git (`.gitignore`) | https://www.alphasense.com/products/view-by-target-gas/no2-b43f |
+| Alphasense OX-B431 | локально, не в git (`.gitignore`) | https://www.alphasense.com/products/view-by-target-gas/ox-b431 |
+| Alphasense CO-B4 | локально, не в git (`.gitignore`) | https://www.alphasense.com/products/view-by-target-gas/co-b4 |
+| LMP91000 (TI AFE) | локально, не в git (`.gitignore`) | https://www.ti.com/product/LMP91000 |
+| Alphasense SO2-B4 | локально, не в git (`.gitignore`) | https://www.alphasense.com/products/view-by-target-gas/so2-b4 |
+| Alphasense ISB (Individual Sensor Board) v1.0 | локально, не в git (`.gitignore`) | https://store.alphasense.com/810-0016-00/ |
+| Alphasense ISB User Manual 085-2217, issue 7 | локально, не в git (`.gitignore`) | https://static.thentrythis.org/data/isb-manual-iss-7-085-2217-190314pdf.pdf |
+| TI ADS122C04 (24-бит ΔΣ, I²C) | локально, не в git (`.gitignore`) | https://www.ti.com/product/ADS122C04 |
+
+> Вендорские даташиты (все PDF и `.txt`-выжимки) в git не коммитятся (`.gitignore`):
+> репо публичный, вендорские документы не распространяем — только ссылки-источники,
+> локальные копии лежат в `datasheets/`. В конце
+> `ADS122C04_datasheet_ti.pdf` — «IMPORTANT NOTICE AND DISCLAIMER» TI: воспроизведение и
+> публикация ресурсов TI вне разработки приложения с продуктами TI запрещены.
 
 ## Ссылки (продуктовые страницы / покупка)
 
